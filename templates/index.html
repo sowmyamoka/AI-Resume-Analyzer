@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>AI Resume Analyzer</title>
+</head>
+
+<body>
+
+<h1>AI Resume Analyzer</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+<label>Upload Resume:</label><br>
+<input type="file" name="resume" required>
+
+<br><br>
+
+<label>Paste Job Description:</label><br>
+<textarea name="jobdesc" rows="6" cols="50"></textarea>
+
+<br><br>
+
+<button type="submit">Analyze Resume</button>
+
+</form>
+
+<h2>Detected Skills:</h2>
+
+<ul>
+{% for skill in skills %}
+<li>{{ skill }}</li>
+{% endfor %}
+</ul>
+
+<h2>Match Score: {{score}} %</h2>
+
+<h2>Missing Skills:</h2>
+
+<ul>
+{% for skill in missing %}
+<li>{{ skill }}</li>
+{% endfor %}
+</ul>
+
+</body>
+
+</html>
